@@ -1,0 +1,136 @@
+/* --- CONTENEDOR PRINCIPAL --- */
+.seeds-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 25px 40px;
+  background: #f4f4f4;
+  min-height: 100vh;
+}
+
+/* --- TOOLBAR --- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+/* Buscar */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 12px;
+  gap: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+/* Botón simple con ícono */
+.icon-btn {
+  background: white;
+  border: 1px solid #e0e0e0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.icon-btn:hover {
+  background: #ececec;
+}
+
+/* --- LISTA --- */
+.seeds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Mensaje vacío */
+.empty-state {
+  text-align: center;
+  padding: 40px 0;
+  color: #777;
+}
+
+/* --- ÍTEM DE SEMILLA --- */
+.seeds-item {
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.seeds-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.09);
+}
+
+/* IZQUIERDA: icono + texto */
+.item-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.item-icon {
+  width: 50px;
+  height: 50px;
+}
+
+/* Detalles */
+.seed-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.seed-name {
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.seed-meta {
+  font-size: 13px;
+  color: #666;
+}
+
+/* DERECHA: acciones */
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: 0.15s;
+}
+
+.item-actions button:hover {
+  background: #f0f0f0;
+}
+
+.item-actions img {
+  width: 22px;
+}

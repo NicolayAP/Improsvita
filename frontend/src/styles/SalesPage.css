@@ -1,0 +1,242 @@
+/* -------- CONTENEDOR PRINCIPAL -------- */
+.sales-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 25px 40px;
+  background: #f4f4f4;
+  min-height: 100vh;
+}
+
+/* -------- BARRA SUPERIOR -------- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+/* Caja de búsqueda */
+.search-box {
+  background: white;
+  border-radius: 12px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 260px;
+  border: 1px solid #ddd;
+}
+
+.search-box img {
+  width: 18px;
+  opacity: 0.7;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  width: 100%;
+}
+
+.search-box input::placeholder {
+  color: #999;
+}
+
+/* Botones del toolbar */
+.toolbar-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  transition: transform 0.15s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);
+}
+
+.icon-btn img {
+  width: 28px;
+  opacity: 0.9;
+}
+
+/* -------- LISTA DE VENTAS -------- */
+.sales-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Estado vacío */
+.empty-state {
+  background: white;
+  border-radius: 12px;
+  padding: 60px 20px;
+  text-align: center;
+  color: #999;
+  font-size: 16px;
+  border: 1px solid #e3e3e3;
+}
+
+/* Tarjeta de venta */
+.sales-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #e2e2e2;
+  transition: 0.15s ease;
+}
+
+.sales-item:hover {
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+/* Info de la venta */
+.item-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+/* Detalles de la venta */
+.sale-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sale-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.sale-meta {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* Bloque de contacto/cliente */
+.contact-block {
+  margin-top: 4px;
+  padding-left: 4px;
+  color: #444;
+  font-weight: 500;
+}
+
+/* Acciones (editar/eliminar) */
+.item-actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.item-actions button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  transition: transform 0.15s ease;
+}
+
+.item-actions button:hover {
+  transform: scale(1.15);
+}
+
+.item-actions img {
+  width: 23px;
+  opacity: 0.85;
+}
+
+.item-actions button:hover img {
+  opacity: 1;
+}
+
+/* -------- RESPONSIVE -------- */
+@media (max-width: 768px) {
+  .sales-container {
+    padding: 15px 20px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .toolbar-actions {
+    justify-content: center;
+  }
+
+  .sales-item {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .item-actions {
+    align-self: flex-end;
+  }
+
+  .sale-name {
+    font-size: 15px;
+  }
+
+  .sale-meta {
+    font-size: 13px;
+  }
+}
+
+/* -------- ANIMACIONES -------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sales-item {
+  animation: fadeIn 0.3s ease;
+}
+
+/* -------- SCROLLBAR PERSONALIZADA -------- */
+.sales-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sales-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.sales-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+}
+
+.sales-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
