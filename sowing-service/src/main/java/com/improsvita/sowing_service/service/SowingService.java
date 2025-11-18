@@ -22,8 +22,8 @@ public class SowingService {
     private final ContactClient contactClient;
 
     public SowingService(SowingRepository repository,
-                         SeedClient seedClient,
-                         ContactClient contactClient) {
+            SeedClient seedClient,
+            ContactClient contactClient) {
         this.repository = repository;
         this.seedClient = seedClient;
         this.contactClient = contactClient;
@@ -167,6 +167,36 @@ public class SowingService {
         repository.deleteById(id);
         return true;
     }
+
+    @Transactional
+    public SowingDTO reduceQuantity(Long id, Integer amount) {
+
+        if (amount == null || amount <= 0)
+            throw new IllegalArgumentException("Cantidad inválida");
+
+        Sowing sowing = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Siembra no encontrada"));
+
+        int current = sowing.getQuantity() == null ? 0 : sowing.getQuantity();
+
+        if (current < amount)
+            throw new IllegalArgumentException("Cantidad insuficiente para reducir");
+
+        sowing.setQuantity(current - amount);
+
+        repository.save(sowing);
+
+        return toDTO(sowing);
+    }
+
+    public List<SowingDTO> getReadyToHarvest() {
+    List<Sowing> list = repository.findAll()
+            .stream()
+            .filter(s -> "Lista para cosecha".equalsIgnoreCase(s.getStatus()))
+            .toList();
+
+    return list.stream().map(this::toDTO).toList();
 }
 
 
+}

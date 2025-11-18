@@ -77,27 +77,6 @@ services:
       - microservices-network
     restart: on-failure
 
-  seedlings-service:
-    build:
-      context: ./seedlings-service
-      dockerfile: Dockerfile
-    container_name: seedlings-service
-    depends_on:
-      mysql-db:
-        condition: service_healthy
-      eureka-server:
-        condition: service_healthy
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/agrodb?useSSL=false&allowPublicKeyRetrieval=true
-      SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: root
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
-    ports:
-      - "8084:8084"
-    networks:
-      - microservices-network
-    restart: on-failure
-
   contacts-service:
     build:
       context: ./contacts-service
@@ -120,6 +99,30 @@ services:
       - microservices-network
     restart: on-failure
 
+  sales-service:
+    build:
+      context: ./sales-service
+      dockerfile: Dockerfile
+    container_name: sales-service
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/agrodb?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SOWING_SERVICE_URL: http://sowing-service:8082   # 👈 NECESARIO
+    ports:
+      - "8084:8084"
+    networks:
+      - microservices-network
+    restart: on-failure
+
+
   frontend:
     build:
       context: ./frontend
@@ -131,6 +134,7 @@ services:
     - REACT_APP_CONTACTS_API=http://contacts-service:8083
     - REACT_APP_SEEDS_API=http://seed-service:8081
     - REACT_APP_SOWING_API=http://sowing-service:8082
+    - REACT_APP_SALES_API=http://sales-service:8084
     depends_on:
     - eureka-server
     - contacts-service

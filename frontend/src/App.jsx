@@ -4,7 +4,6 @@ import Dashboard from "./pages/Dashboard";
 import ContactsPage from "./pages/ContactsPage";
 import SeedsPage from "./pages/SeedsPage";
 import SowingPage from "./pages/SowingPage";
-import BookingsPage from "./pages/BookingsPage";
 import SalesPage from "./pages/SalesPage";
 import "./styles/App.css";
 
@@ -13,7 +12,6 @@ import logo from "./images/logo.png";
 import iconSowing from "./images/icon-sowing.png";
 import iconSeeds from "./images/icon-seeds.png";
 import iconClients from "./images/icon-clients.png";
-import iconBookings from "./images/icon-bookings.png";
 import iconSales from "./images/icon-sales.png";
 import user from "./images/user.png";
 
@@ -54,15 +52,7 @@ export default function App() {
                 to="/contacts"
                 className={({ isActive }) => (isActive ? "active" : "")}
               >
-                <img src={iconClients} alt="" /> Gestionar Clientes
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/bookings"
-                className={({ isActive }) => (isActive ? "active" : "")}
-              >
-                <img src={iconBookings} alt="" /> Gestionar Reservas
+                <img src={iconClients} alt="" /> Gestionar Contactos
               </NavLink>
             </li>
             <li>
@@ -94,7 +84,6 @@ export default function App() {
             <Route path="/contacts" element={<ContactsPage />} />
             <Route path="/seeds" element={<SeedsPage />} />
             <Route path="/sowing" element={<SowingPage />} />
-            <Route path="/bookings" element={<BookingsPage />} />
             <Route path="/sales" element={<SalesPage />} />
           </Routes>
         </main>
